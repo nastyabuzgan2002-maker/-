@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Квест блогера: десятичные дроби</title>
+<style>
+body { font-family: Arial; background:#f4f6ff; margin:0; padding:0; }
+.container { max-width:700px; margin:40px auto; background:white; padding:20px; border-radius:12px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+button { padding:10px 15px; margin-top:10px; cursor:pointer; }
+input { padding:8px; width:100%; margin-top:10px; }
+.hidden { display:none; }
+.header { font-size:20px; font-weight:bold; margin-bottom:10px; }
+.result { margin-top:10px; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="start">
+<div class="header">🌍 Квест: Один день блогера-путешественника</div>
+<p>Ты — блогер. Решай задания с десятичными дробями, чтобы пройти маршрут.</p>
+<button onclick="go(1)">Начать</button>
+</div>
+
+<!-- СТАНЦИЯ 1 -->
+<div id="s1" class="hidden">
+<div class="header">✈️ Станция 1: Аэропорт</div>
+<p>125.6 + 89.45 + 35.9 = ?</p>
+<input id="a1" placeholder="ответ">
+<button onclick="check1()">Проверить</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- СТАНЦИЯ 2 -->
+<div id="s2" class="hidden">
+<div class="header">🚖 Станция 2: Такси</div>
+<p>Цена 1 км = 1.35. Поездка 12.4 км = ?</p>
+<input id="a2">
+<button onclick="check2()">Проверить</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- СТАНЦИЯ 3 -->
+<div id="s3" class="hidden">
+<div class="header">🍕 Станция 3: Еда</div>
+<p>48.6 ÷ 3 = ?</p>
+<input id="a3">
+<button onclick="check3()">Проверить</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- СТАНЦИЯ 4 -->
+<div id="s4" class="hidden">
+<div class="header">📸 Станция 4: Блог</div>
+<p>34 × 12.5 = 425, расходы 85.75. Прибыль = ?</p>
+<input id="a4">
+<button onclick="check4()">Проверить</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- ФИНАЛ -->
+<div id="s5" class="hidden">
+<div class="header">🧭 Финал</div>
+<p>12.5 + 3.75 × 2 − 4.2 = ?</p>
+<input id="a5">
+<button onclick="check5()">Финиш</button>
+<div id="r5" class="result"></div>
+</div>
+
+<div id="end" class="hidden">
+<h2>🎉 Квест завершён!</h2>
+<p>Ты восстановил маршрут блогера!</p>
+</div>
+
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll("div").forEach(d=>d.classList.add("hidden"));
+  document.getElementById("s"+n).classList.remove("hidden");
+}
+
+function check1(){
+ let ans = parseFloat(document.getElementById("a1").value);
+ if(ans===251.95){document.getElementById("r1").innerText="Верно!"; go(2);} else document.getElementById("r1").innerText="Ошибка";
+}
+
+function check2(){
+ let ans = parseFloat(document.getElementById("a2").value);
+ if(ans===16.74){document.getElementById("r2").innerText="Верно!"; go(3);} else document.getElementById("r2").innerText="Ошибка";
+}
+
+function check3(){
+ let ans = parseFloat(document.getElementById("a3").value);
+ if(ans===16.2){document.getElementById("r3").innerText="Верно!"; go(4);} else document.getElementById("r3").innerText="Ошибка";
+}
+
+function check4(){
+ let ans = parseFloat(document.getElementById("a4").value);
+ if(ans===407.25){document.getElementById("r4").innerText="Верно!"; go(5);} else document.getElementById("r4").innerText="Ошибка";
+}
+
+function check5(){
+ let ans = parseFloat(document.getElementById("a5").value);
+ if(ans===11.55){document.getElementById("r5").innerText="Верно!"; goEnd();} else document.getElementById("r5").innerText="Ошибка";
+}
+
+function goEnd(){
+ document.querySelectorAll("div").forEach(d=>d.classList.add("hidden"));
+ document.getElementById("end").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
